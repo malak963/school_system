@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        background: #eef3f8;
+    }
+
+    body {
+        min-height: 100vh;
+    }
+}
+
+@layer components {
+    .app-shell {
+        position: relative;
+        isolation: isolate;
+    }
+
+    .app-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: -20;
+        overflow: hidden;
+        background: #eef3f8;
+        pointer-events: none;
+    }
+
+    .app-backdrop::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            linear-gradient(135deg, rgba(248, 250, 252, 0.96), rgba(241, 245, 249, 0.92) 46%, rgba(226, 232, 240, 0.88)),
+            linear-gradient(90deg, rgba(14, 165, 233, 0.08), rgba(245, 158, 11, 0.08));
+    }
+
+    .app-backdrop::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+        background-size: 42px 42px;
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.52), rgba(0, 0, 0, 0.08) 78%, transparent);
+    }
+
+    .app-backdrop__image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.1;
+        filter: saturate(0.85) contrast(1.05);
+    }
+
+    .premium-sidebar {
+        overflow: hidden;
+        background:
+            linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(22, 33, 52, 0.98) 58%, rgba(15, 23, 42, 0.99)),
+            #0f172a;
+    }
+
+    .premium-sidebar::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(120deg, rgba(255, 255, 255, 0.08), transparent 28%),
+            linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+        background-size: auto, 100% 52px;
+        opacity: 0.9;
+        pointer-events: none;
+    }
+
+    .premium-sidebar::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 1px;
+        height: 100%;
+        background: linear-gradient(to bottom, transparent, rgba(125, 211, 252, 0.72), rgba(251, 191, 36, 0.42), transparent);
+    }
+
+    .premium-sidebar > * {
+        position: relative;
+        z-index: 1;
+    }
+
+    .premium-brand-mark {
+        background:
+            linear-gradient(145deg, rgba(14, 165, 233, 0.28), rgba(15, 23, 42, 0.1)),
+            rgba(255, 255, 255, 0.06);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 18px 40px rgba(0, 0, 0, 0.22);
+    }
+
+    .premium-nav-active {
+        background:
+            linear-gradient(90deg, rgba(14, 165, 233, 0.22), rgba(255, 255, 255, 0.08)),
+            rgba(255, 255, 255, 0.08);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 26px rgba(2, 6, 23, 0.22);
+        outline: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .premium-sidebar-card {
+        background:
+            linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(245, 158, 11, 0.11)),
+            rgba(255, 255, 255, 0.06);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .premium-header {
+        position: sticky;
+        box-shadow: 0 12px 40px rgba(15, 23, 42, 0.06);
+    }
+
+    .premium-header::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(14, 165, 233, 0.62), rgba(245, 158, 11, 0.55), transparent);
+        animation: premium-header-line 8s ease-in-out infinite;
+        opacity: 0.78;
+    }
+}
+
+@keyframes premium-header-line {
+    0%,
+    100% {
+        transform: translateX(-18%);
+    }
+
+    50% {
+        transform: translateX(18%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .premium-header::after {
+        animation: none;
+    }
+}
